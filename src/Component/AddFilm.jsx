@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function AddFilm(){
+export default function AddFilm({addMovies}){
 
 
    const [Titolo, setTitolo] = useState('')
@@ -8,13 +8,18 @@ export default function AddFilm(){
 
   const SubmittedValue = (event)=>{
     event.preventDefault();
+    const newMovie = {
+        title: Titolo,
+        genre: Genere
+    }
+    addMovies(newMovie)
 
   }
 
 
     return(
         <div className="container my-5">
-        <form onSubmit={SubmittedValue}>
+        <form className="d-flex flex-wrap justify-content-center w-25" onSubmit={SubmittedValue}>
 
 
 
@@ -35,12 +40,12 @@ export default function AddFilm(){
           <input
             type="text"
             className="form-control"
-            placeholder="Inserisci qui la descrizione del tuo film"
+            placeholder="Inserisci qui il genere del tuo film"
             onChange={(event) => setGenere(event.target.value)}
           />
 
         <button
-          className="btn btn-primary"
+          className="btn btn-primary my-3"
           type="submit"
         >
           {" "}
